@@ -1,0 +1,16 @@
+# Modern GPT-2-compatible trainable notebook (v5.1) — core runtime dependencies.
+# Install PyTorch first for your platform/CUDA from https://pytorch.org
+# (the default PyPI wheel is CPU-only on many platforms); the line below then
+# resolves a compatible torch. Verified with torch 2.15 / numpy 2.5 on CPU.
+torch>=2.4
+numpy>=1.26,<3
+tiktoken>=0.7
+matplotlib>=3.8
+# Transitive via torch (left unbounded by torch itself). Floored after a
+# pip-audit sweep found 30 CVEs in stale filelock<4.3.0; fresh resolves pick
+# a patched release. Re-run:  pip-audit -r requirements.txt
+filelock>=4.3.0
+
+# Optional extras (not required to run):
+# datasets>=2.14      # real TinyStories streaming corpus (offline fallback otherwise)
+# safetensors>=0.4    # export_weights(..., "model.safetensors")
